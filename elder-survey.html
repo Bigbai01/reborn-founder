@@ -126,9 +126,9 @@
   </footer>
 
   <script>
-    // Connects out-of-the-box to the live Google Sheet webhook (plus optional dedicated Question Bank webhook)
-    const PRIMARY_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwgaQJDvvy4MRyvjlHlgrlfxsEIBYfK359V87BCpCFMxapebC65hperbaNUcs8P1689/exec';
-    const DEDICATED_QB_WEBHOOK_URL = localStorage.getItem('thq_elder_qb_webhook') || '';
+    // Connects directly to your dedicated Survey A Elder Results Sheet (1pKz8oWxKQcS1pYUs6sk1bjmq2j0i0nvIShJK03yT2gU)
+    const PRIMARY_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzANocNwQECi1vdVisCcVILcAlUsp_7yKYkpiZEEv7RfGSJ_LnWSeZYB25J0c5pivbrKg/exec';
+    const DEDICATED_QB_WEBHOOK_URL = '';
 
     const QUESTIONS = [
       {
@@ -287,19 +287,17 @@
         localStorage.setItem('thq_elder_latest', JSON.stringify(payload));
       } catch (e) {}
 
-      // Send on Q1, Q4, Q7 (and final note) so partial AND full completions are captured cleanly
-      if (stepReached === 1 || stepReached === 4 || stepReached === 7 || stepReached === '7_final') {
-        [PRIMARY_WEBHOOK_URL, DEDICATED_QB_WEBHOOK_URL].forEach(url => {
-          if (!url) return;
-          fetch(url, {
-            method: 'POST',
-            mode: 'no-cors',
-            keepalive: true,
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
-          }).catch(() => {});
-        });
-      }
+      // Upsert on EVERY tap (Q1-Q7 + final note) into 1 clean row per Session_ID
+      [PRIMARY_WEBHOOK_URL, DEDICATED_QB_WEBHOOK_URL].forEach(url => {
+        if (!url) return;
+        fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          keepalive: true,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      });
     }
 
     function toggleExtraLargeFont() {
