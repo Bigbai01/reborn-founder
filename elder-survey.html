@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>แบบสอบถามสั้น 7 ข้อ (ตัวหนังสือใหญ่พิเศษ) • ตัวช่วยดูแลยา ใบนัดหมอ และผลตรวจเลือดใน LINE</title>
+  <meta name="description" content="แบบสอบถามสั้น 7 ข้อ กดปุ่มตัวหนังสือใหญ่พิเศษ ใช้เวลาเพียง 45 วินาที ไม่ต้องพิมพ์เอง">
+  <meta name="theme-color" content="#065F46">
+
+  <!-- Open Graph / LINE Chat Link Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://founder-quiz-khaki.vercel.app/elder-survey">
+  <meta property="og:title" content="แบบสอบถามสั้น 7 ข้อ (ตัวหนังสือใหญ่ กดง่ายใน 45 วินาที)">
+  <meta property="og:description" content="เรื่อง ตัวช่วยใน LINE สำหรับแปลผลตรวจเลือด เช็กยาซ้ำซ้อน และเตือนวันนัดหมอ (กดปุ่มอย่างเดียว ไม่ต้องพิมพ์ค่ะ)">
+  <meta property="og:image" content="https://founder-quiz-khaki.vercel.app/assets/og_elder_survey.jpg?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter / LINE Secondary Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="แบบสอบถามสั้น 7 ข้อ (ตัวหนังสือใหญ่ กดง่ายใน 45 วินาที)">
+  <meta name="twitter:description" content="เรื่อง ตัวช่วยใน LINE สำหรับแปลผลตรวจเลือด เช็กยาซ้ำซ้อน และเตือนวันนัดหมอ (กดปุ่มอย่างเดียว ไม่ต้องพิมพ์ค่ะ)">
+  <meta name="twitter:image" content="https://founder-quiz-khaki.vercel.app/assets/og_elder_survey.jpg?v=2">
+
+  <!-- Google Fonts: Prompt (High-legibility Thai typography for seniors) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      background-color: #FAF8F2;
+      color: #111827;
+      font-family: 'Prompt', sans-serif;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .elder-card {
+      background: #FFFFFF;
+      border: 3px solid #065F46;
+      border-radius: 24px;
+      box-shadow: 0 8px 20px rgba(6, 95, 70, 0.10);
+    }
+    .elder-option-btn {
+      border: 2.5px solid #1F2937;
+      border-radius: 18px;
+      background-color: #FFFFFF;
+      box-shadow: 0 4px 0 #1F2937;
+      transition: all 0.12s ease;
+    }
+    .elder-option-btn:hover {
+      border-color: #065F46;
+      background-color: #ECFDF5;
+    }
+    .elder-option-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #1F2937;
+    }
+    .elder-option-selected {
+      border: 3px solid #065F46 !important;
+      background-color: #D1FAE5 !important;
+      color: #064E3B !important;
+      box-shadow: 0 4px 0 #065F46 !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between py-4 px-3 sm:px-6">
+
+  <!-- Top Banner: Font Size Adjuster & Voice Read-Aloud -->
+  <header class="w-full max-w-xl mx-auto mb-3">
+    <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-900 text-white px-4 py-3 rounded-2xl shadow">
+      <div>
+        <div class="text-sm sm:text-base font-semibold text-emerald-100">แบบสอบถามสั้นใน LINE (7 ข้อ)</div>
+        <div id="top-step-label" class="text-lg sm:text-xl font-extrabold">ข้อที่ 1 จาก 7 • ไม่ต้องพิมพ์</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-font-toggle" type="button" onclick="toggleExtraLargeFont()"
+          class="px-3.5 py-2 rounded-xl bg-white text-emerald-950 font-bold text-base shadow border-2 border-stone-900 active:translate-y-0.5">
+          ก+ ตัวใหญ่พิเศษ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Single-Question Card -->
+  <main class="w-full max-w-xl mx-auto flex-1 flex flex-col justify-center">
+    <div class="elder-card p-5 sm:p-7 space-y-5">
+
+      <!-- Progress Bar -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-base font-bold text-emerald-900">
+          <span id="progress-text">ความคืบหน้า: ข้อ 1 / 7</span>
+          <span id="save-pill" class="text-sm font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900">
+            บันทึกอัตโนมัติทุกข้อ
+          </span>
+        </div>
+        <div class="w-full h-3.5 bg-stone-200 rounded-full overflow-hidden border border-stone-300">
+          <div id="progress-fill" class="h-full bg-emerald-700 transition-all duration-300" style="width: 14.28%"></div>
+        </div>
+      </div>
+
+      <!-- Dynamic Stage (Question or Completion) -->
+      <div id="stage-container" class="space-y-4"></div>
+
+      <!-- Bottom Navigation Buttons -->
+      <div id="nav-bar" class="pt-3 border-t-2 border-stone-200 flex items-center justify-between gap-3">
+        <button id="btn-back" type="button" onclick="goPrevQuestion()"
+          class="px-4 py-3 rounded-xl border-2 border-stone-700 bg-stone-100 text-stone-900 font-bold text-lg disabled:opacity-35">
+          ย้อนกลับข้อก่อนหน้า
+        </button>
+        <button type="button" onclick="resetSurvey()"
+          class="px-3.5 py-2.5 rounded-xl border border-stone-400 text-stone-600 font-semibold text-base hover:text-stone-900">
+          เริ่มทำใหม่
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full max-w-xl mx-auto mt-4 text-center text-sm text-stone-600 font-medium">
+    พัฒนาโดยทีมวิจัยสุขภาพดิจิทัล • ข้อมูลของท่านไม่ระบุชื่อและเก็บเป็นความลับตามหลัก PDPA
+  </footer>
+
+  <script>
+    // Connects out-of-the-box to the live Google Sheet webhook (plus optional dedicated Question Bank webhook)
+    const PRIMARY_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwgaQJDvvy4MRyvjlHlgrlfxsEIBYfK359V87BCpCFMxapebC65hperbaNUcs8P1689/exec';
+    const DEDICATED_QB_WEBHOOK_URL = localStorage.getItem('thq_elder_qb_webhook') || '';
+
+    const QUESTIONS = [
+      {
+        num: 1,
+        field: "Persona",
+        question: "1. ปกติใครเป็นคนจัดการเรื่องนัดหมอและยาในบ้านคะ?",
+        helper: "แตะเลือกข้อที่ตรงกับท่านที่สุด 1 ข้อค่ะ",
+        options: [
+          { code: "self_senior_payer", label: "1) ฉันดูแลตัวเอง และจ่ายเองทั้งหมด" },
+          { code: "senior_child_pays", label: "2) ฉันดูเอง แต่ลูกหลานเป็นคนจ่าย/สมัครให้" },
+          { code: "adult_child_caregiver", label: "3) ฉันเป็นลูกหลาน ดูแลเรื่องหาหมอให้พ่อแม่" },
+          { code: "dual_self_and_parent", label: "4) ดูแลทั้งตัวเอง และดูแลพ่อแม่ด้วย" }
+        ]
+      },
+      {
+        num: 2,
+        field: "Age_Band",
+        question: "2. ปัจจุบันอายุของท่านอยู่ในช่วงไหนคะ?",
+        helper: "เลือกช่วงอายุของท่านได้เลยค่ะ",
+        options: [
+          { code: "under_50_caregiver", label: "1) ต่ำกว่า 50 ปี (ลูกหลาน / ผู้ดูแล)" },
+          { code: "50_59", label: "2) 50 - 59 ปี" },
+          { code: "60_69", label: "3) 60 - 69 ปี" },
+          { code: "70_plus", label: "4) 70 ปีขึ้นไป" }
+        ]
+      },
+      {
+        num: 3,
+        field: "Hospital_Spend_Tier",
+        question: "3. เวลาไปหาหมอ ปกติเข้าโรงพยาบาลแบบไหนเป็นหลักคะ?",
+        helper: "กรณีดูแลคุณพ่อคุณแม่ ให้เลือกตาม รพ. ที่พาไปบ่อยที่สุดค่ะ",
+        options: [
+          { code: "private_or_smc", label: "1) รพ.เอกชน หรือ คลินิกพิเศษนอกเวลา" },
+          { code: "mixed_public_private", label: "2) เข้าทั้ง รพ.รัฐตามสิทธิ และ รพ.เอกชน/คลินิก" },
+          { code: "civil_or_sso", label: "3) รพ.รัฐตามสิทธิข้าราชการ หรือ ประกันสังคม" },
+          { code: "gold_card_only", label: "4) ใช้สิทธิบัตรทอง 30 บาท รพ.รัฐแห่งเดียว" }
+        ]
+      },
+      {
+        num: 4,
+        field: "Hospitals_12m",
+        question: "4. เคยไปตรวจหรือรับยามากกว่า 1 โรงพยาบาล/คลินิกไหมคะ?",
+        helper: "เช่น ตรวจที่หนึ่ง แต่รับยาอีกที่หนึ่ง หรือเปลี่ยนหมอ",
+        options: [
+          { code: "1_hospital_only", label: "1) ไปที่เดียวตลอด" },
+          { code: "multi_not_healing", label: "2) ไปหลายที่ เพราะที่เก่าไม่หาย เลยเปลี่ยนหมอ" },
+          { code: "multi_follow_doctor", label: "3) ไปหลายที่ เพราะตามหมอเฉพาะทางคนละโรค" },
+          { code: "multi_scheme_speed", label: "4) ไปหลายที่ เพราะตรวจด่วนเข้าเอกชน แต่รับยาเข้า รพ.รัฐ" }
+        ]
+      },
+      {
+        num: 5,
+        field: "Biggest_Problem",
+        question: "5. เรื่องยาและใบนัดหมอ ปัญหาไหนกวนใจที่สุดคะ?",
+        helper: "เลือกปัญหาที่เจอบ่อยที่สุด 1 ข้อค่ะ",
+        options: [
+          { code: "polypharmacy_forget", label: "1) ยาหลายซอง กลัวกินซ้ำซ้อนหรือลืมกินยา" },
+          { code: "caregiver_busy_17pct", label: "2) วันนัดหมอ ไม่ตรงกับวันที่ลูกหลานว่างพาไป" },
+          { code: "small_font_jargon", label: "3) ตัวหนังสือซองยาและใบผลเลือดเล็ก อ่านยาก" },
+          { code: "camera_roll_lost", label: "4) ถ่ายรูปเก็บในมือถือแล้วรูปปนกัน หาไม่เจอ" },
+          { code: "no_problem", label: "5) ไม่เคยมีปัญหาเลย จำได้ครบ" }
+        ]
+      },
+      {
+        num: 6,
+        field: "Feature_First",
+        question: "6. ถ้าส่งรูป \"ซองยา ใบนัด ผลเลือด\" เข้า LINE อยากให้ช่วยข้อไหนที่สุดคะ?",
+        helper: "สิ่งที่ระบบช่วยคิดแทนอัลบั้มรูปปกติในมือถือค่ะ",
+        options: [
+          { code: "F01_drug_conflict_check", label: "1) ช่วยเช็กว่ายาตีกัน หรือซ้ำกับยาเดิมไหม" },
+          { code: "F01_F02_large_lab_trend", label: "2) ช่วยแปลผลเลือดตัวใหญ่ๆ และเทียบกราฟให้" },
+          { code: "F04_med_and_child_calendar", label: "3) ช่วยเตือนเวลากินยา และซิงก์วันนัดเข้ามือถือลูกหลาน" },
+          { code: "F09_doctor_pass_30sec", label: "4) ทำใบสรุป 1 หน้า ยื่นให้หมอใหม่ดู ไม่ต้องเจาะเลือดซ้ำ" },
+          { code: "ALBUM_ONLY_CONTROL", label: "5) แค่ถ่ายรูปเก็บในอัลบั้มมือถือปกติก็พอแล้ว" }
+        ]
+      },
+      {
+        num: 7,
+        field: "Pay_Preference",
+        question: "7. ถ้าให้ลองใช้ใน LINE ฟรี 3 ครั้งแรก หลังจากนั้นแบบไหนดีที่สุดคะ?",
+        helper: "ข้อสุดท้ายแล้วค่ะ แตะเลือกได้เลยค่ะ",
+        options: [
+          { code: "pay_49_per_visit_promptpay", label: "1) จ่ายรายครั้งตอนไปหาหมอ 49 บาท (สแกนพร้อมเพย์)" },
+          { code: "pay_690_year_family_4", label: "2) เหมาจ่ายรายปี 690 บาท (เดือนละ 57 บ. ใช้ได้ทั้งบ้าน 4 คน)" },
+          { code: "send_to_child_to_pay", label: "3) น่าสนใจ เดี๋ยวส่งให้ลูกหลานเป็นคนช่วยสมัคร/จ่ายให้" },
+          { code: "FREE_ONLY", label: "4) ขอใช้เฉพาะแบบฟรีเท่านั้น (ถ้าเสียเงินไม่ใช้)" }
+        ]
+      }
+    ];
+
+    let currentIdx = 0;
+    let extraLargeFont = false;
+    const answers = {};
+    const sessionId = "elder7q_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
+
+    function detectDeviceMeta() {
+      const ua = navigator.userAgent || '';
+      let device_os = 'Desktop';
+      if (/iPhone|iPad|iPod/i.test(ua)) device_os = 'iOS';
+      else if (/Android/i.test(ua)) device_os = 'Android';
+      let browser_env = 'Standard Browser';
+      if (/Line\//i.test(ua)) browser_env = 'LINE In-App';
+      else if (/Instagram/i.test(ua)) browser_env = 'Instagram In-App';
+      else if (/FBAN|FBAV/i.test(ua)) browser_env = 'Facebook In-App';
+      return { device_os, browser_env };
+    }
+
+    function sendProgressToSheets(stepReached) {
+      const meta = detectDeviceMeta();
+      const pill = document.getElementById('save-pill');
+      if (pill) pill.textContent = `บันทึกข้อ ${stepReached}/7 แล้ว`;
+
+      // Format compatible with both the primary webhook and the Question Bank Results webhook
+      const payload = {
+        session_id: sessionId,
+        sessionId: sessionId,
+        completed_at: new Date().toISOString(),
+        founder_name: `[SURVEY A - ELDER 7Q] (${stepReached}/7)`,
+        sport_type: answers.Persona_code || '',
+        hp_physical: stepReached,
+        sanity_brain: 7,
+        drive_stat: answers.Age_Band_code || '',
+        data_stat: answers.Hospital_Spend_Tier_code || '',
+        org_stat: answers.Hospitals_12m_code || '',
+        disc_stat: answers.Biggest_Problem_code || '',
+        running_social_style: answers.Persona_code || '',
+        running_motivation: answers.Age_Band_code || '',
+        health_concern_response: answers.Hospital_Spend_Tier_code || '',
+        lab_numbers_handling: answers.Hospitals_12m_code || '',
+        workout_prep_style: answers.Biggest_Problem_code || '',
+        records_storage_style: answers.Feature_First_code || '',
+        routine_adherence_habit: answers.Pay_Preference_code || '',
+        appointment_tracking_habit: `step_${stepReached}_of_7`,
+        q1_text: answers.Persona || '',
+        q2_text: answers.Age_Band || '',
+        q3_text: answers.Hospital_Spend_Tier || '',
+        q4_text: answers.Hospitals_12m || '',
+        q5_text: answers.Biggest_Problem || '',
+        q6_text: answers.Feature_First || '',
+        q7_text: answers.Pay_Preference || '',
+        q8_text: answers.open_note || '',
+        Persona: answers.Persona || '',
+        Age_Band: answers.Age_Band || '',
+        Hospital_Spend_Tier: answers.Hospital_Spend_Tier || '',
+        Hospitals_12m: answers.Hospitals_12m || '',
+        Biggest_Problem: answers.Biggest_Problem || '',
+        Feature_First: answers.Feature_First || '',
+        Pay_Preference: answers.Pay_Preference || '',
+        stepReached: `${stepReached}/7`,
+        device_os: meta.device_os,
+        deviceOS: meta.device_os,
+        browser_env: `${meta.browser_env} | SurveyA_Elder_7Q`
+      };
+
+      try {
+        localStorage.setItem('thq_elder_latest', JSON.stringify(payload));
+      } catch (e) {}
+
+      // Send on Q1, Q4, Q7 (and final note) so partial AND full completions are captured cleanly
+      if (stepReached === 1 || stepReached === 4 || stepReached === 7 || stepReached === '7_final') {
+        [PRIMARY_WEBHOOK_URL, DEDICATED_QB_WEBHOOK_URL].forEach(url => {
+          if (!url) return;
+          fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            keepalive: true,
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          }).catch(() => {});
+        });
+      }
+    }
+
+    function toggleExtraLargeFont() {
+      extraLargeFont = !extraLargeFont;
+      const btn = document.getElementById('btn-font-toggle');
+      if (btn) {
+        btn.textContent = extraLargeFont ? 'ก- ขนาดปกติ' : 'ก+ ตัวใหญ่พิเศษ';
+      }
+      renderStage();
+    }
+
+    function speakCurrentQuestion() {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const q = QUESTIONS[Math.min(currentIdx, QUESTIONS.length - 1)];
+      const text = `${q.question} ... ${q.options.map(o => o.label).join(' ... ')}`;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'th-TH';
+      utter.rate = 0.9;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderStage() {
+      const stage = document.getElementById('stage-container');
+      const topLabel = document.getElementById('top-step-label');
+      const progText = document.getElementById('progress-text');
+      const progFill = document.getElementById('progress-fill');
+      const backBtn = document.getElementById('btn-back');
+
+      const qTitleSize = extraLargeFont ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl';
+      const optTextSize = extraLargeFont ? 'text-xl sm:text-2xl py-4 px-5' : 'text-lg sm:text-xl py-3.5 px-4';
+
+      if (currentIdx < QUESTIONS.length) {
+        const q = QUESTIONS[currentIdx];
+        topLabel.textContent = `ข้อที่ ${q.num} จาก 7 • กดปุ่มเดียว`;
+        progText.textContent = `ความคืบหน้า: ข้อ ${q.num} / 7`;
+        progFill.style.width = `${(q.num / QUESTIONS.length) * 100}%`;
+        backBtn.disabled = currentIdx === 0;
+
+        stage.innerHTML = `
+          <div class="space-y-1.5">
+            <h1 class="${qTitleSize} font-extrabold text-stone-900 leading-snug">
+              ${q.question}
+            </h1>
+            <p class="text-base sm:text-lg text-emerald-800 font-medium">
+              ${q.helper}
+            </p>
+          </div>
+          <div class="space-y-3 pt-1">
+            ${q.options.map(opt => {
+              const isSelected = answers[q.field] === opt.label;
+              return `
+                <button
+                  type="button"
+                  data-code="${opt.code}"
+                  data-label="${opt.label}"
+                  class="elder-option-btn ${isSelected ? 'elder-option-selected' : ''} ${optTextSize} w-full text-left font-bold flex items-center justify-between gap-3"
+                >
+                  <span class="leading-snug">${opt.label}</span>
+                  <span class="shrink-0 text-sm px-2.5 py-1 rounded-lg border-2 border-stone-800 bg-amber-200 text-stone-900 font-extrabold">
+                    ${isSelected ? 'เลือกแล้ว' : 'แตะเลือก'}
+                  </span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        stage.querySelectorAll('.elder-option-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            answers[q.field] = btn.getAttribute('data-label');
+            answers[q.field + '_code'] = btn.getAttribute('data-code');
+            sendProgressToSheets(q.num);
+            setTimeout(() => {
+              currentIdx++;
+              renderStage();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 140);
+          });
+        });
+      } else {
+        // Final Completion Card
+        topLabel.textContent = 'ตอบครบทั้ง 7 ข้อแล้วค่ะ!';
+        progText.textContent = 'เสร็จสมบูรณ์ 7 / 7 ข้อ';
+        progFill.style.width = '100%';
+        backBtn.disabled = false;
+
+        const shareText = encodeURIComponent(
+          "ลูกๆ ช่วยดูระบบผู้ช่วยใน LINE อันนี้ให้หน่อยจ้ะ แค่ถ่ายรูปซองยา ใบนัดหมอ และใบผลตรวจเลือดส่งใน LINE ก็ช่วยเช็กยาซ้ำซ้อน แปลผลเลือดตัวใหญ่ และเตือนวันนัดหมอได้: https://page.line.me/314fpvkl"
+        );
+
+        stage.innerHTML = `
+          <div class="p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-700 space-y-4">
+            <div class="text-2xl font-extrabold text-emerald-950">
+              ขอบพระคุณมากค่ะ! บันทึกคำตอบทั้ง 7 ข้อเรียบร้อยแล้วค่ะ
+            </div>
+            <p class="text-lg text-stone-800 font-medium leading-relaxed">
+              หากต้องการให้ลูกหลานช่วยดู หรือต้องการทดลองส่งรูปซองยา/ใบผลตรวจเลือดใน LINE ฟรี 3 ครั้ง กดปุ่มใหญ่ด้านล่างได้เลยค่ะ:
+            </p>
+
+            <div class="space-y-3 pt-1">
+              <a href="https://line.me/R/msg/text/?${shareText}" target="_blank" rel="noopener noreferrer"
+                class="block w-full text-center py-4 px-5 rounded-2xl bg-emerald-700 text-white font-extrabold text-xl shadow-lg border-2 border-stone-900">
+                1. กดส่งต่อให้ลูกหลานดูใน LINE
+              </a>
+
+              <a href="https://page.line.me/314fpvkl" target="_blank" rel="noopener noreferrer"
+                class="block w-full text-center py-4 px-5 rounded-2xl bg-amber-300 text-stone-900 font-extrabold text-xl shadow-lg border-2 border-stone-900">
+                2. กดเพิ่มเพื่อน LINE (@314fpvkl) ทดลองใช้ฟรี
+              </a>
+            </div>
+
+            <div class="pt-3 border-t border-emerald-200 space-y-2">
+              <label class="block text-base font-bold text-stone-800">
+                มีข้อเสนอแนะเพิ่มเติมไหมคะ? (ไม่บังคับค่ะ):
+              </label>
+              <div class="flex gap-2">
+                <input id="extra-note-input" type="text" placeholder="พิมพ์ข้อความสั้นๆ ที่นี่ (ถ้ามี)"
+                  class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-stone-400 text-lg bg-white" />
+                <button type="button" onclick="saveExtraNote()"
+                  class="px-4 py-2.5 rounded-xl bg-stone-900 text-white font-bold text-base">
+                  บันทึกเพิ่ม
+                </button>
+              </div>
+              <div id="extra-note-saved" class="hidden text-base font-bold text-emerald-800">
+                บันทึกข้อเสนอแนะเพิ่มเติมเรียบร้อยแล้วค่ะ!
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function saveExtraNote() {
+      const inp = document.getElementById('extra-note-input');
+      if (!inp || !inp.value.trim()) return;
+      answers.open_note = inp.value.trim();
+      sendProgressToSheets('7_final');
+      const msg = document.getElementById('extra-note-saved');
+      if (msg) msg.classList.remove('hidden');
+    }
+
+    function goPrevQuestion() {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderStage();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function resetSurvey() {
+      currentIdx = 0;
+      for (const k of Object.keys(answers)) delete answers[k];
+      renderStage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('DOMContentLoaded', renderStage);
+  </script>
+</body>
+</html>
