@@ -93,8 +93,8 @@
       <div class="space-y-1.5">
         <div class="flex items-center justify-between text-base font-bold text-emerald-900">
           <span id="progress-text">ความคืบหน้า: ข้อ 1 / 7</span>
-          <span id="save-pill" class="text-sm font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900">
-            บันทึกอัตโนมัติทุกข้อ
+          <span id="save-pill" class="text-sm font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-900">
+            จำเป็นต้องตอบครบทั้ง 7 ข้อ
           </span>
         </div>
         <div class="w-full h-3.5 bg-stone-200 rounded-full overflow-hidden border border-stone-300">
@@ -236,19 +236,31 @@
       return { device_os, browser_env };
     }
 
+    function getFirstMissingQuestionIndex() {
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        if (!answers[QUESTIONS[i].field]) return i;
+      }
+      return -1;
+    }
+
     function sendProgressToSheets(stepReached) {
+      // Enforce that ALL 7 required questions must be answered before submitting to Google Sheets
+      if (getFirstMissingQuestionIndex() !== -1) return false;
+
       const meta = detectDeviceMeta();
       const pill = document.getElementById('save-pill');
-      if (pill) pill.textContent = `บันทึกข้อ ${stepReached}/7 แล้ว`;
+      if (pill) {
+        pill.className = 'text-sm font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900';
+        pill.textContent = 'บันทึกครบทั้ง 7 ข้อเรียบร้อย';
+      }
 
-      // Format compatible with both the primary webhook and the Question Bank Results webhook
       const payload = {
         session_id: sessionId,
         sessionId: sessionId,
         completed_at: new Date().toISOString(),
-        founder_name: `[SURVEY A - ELDER 7Q] (${stepReached}/7)`,
+        founder_name: `[SURVEY A - ELDER 7Q] (7/7)`,
         sport_type: answers.Persona_code || '',
-        hp_physical: stepReached,
+        hp_physical: 7,
         sanity_brain: 7,
         drive_stat: answers.Age_Band_code || '',
         data_stat: answers.Hospital_Spend_Tier_code || '',
@@ -261,7 +273,7 @@
         workout_prep_style: answers.Biggest_Problem_code || '',
         records_storage_style: answers.Feature_First_code || '',
         routine_adherence_habit: answers.Pay_Preference_code || '',
-        appointment_tracking_habit: `step_${stepReached}_of_7`,
+        appointment_tracking_habit: `step_7_of_7`,
         q1_text: answers.Persona || '',
         q2_text: answers.Age_Band || '',
         q3_text: answers.Hospital_Spend_Tier || '',
@@ -277,7 +289,7 @@
         Biggest_Problem: answers.Biggest_Problem || '',
         Feature_First: answers.Feature_First || '',
         Pay_Preference: answers.Pay_Preference || '',
-        stepReached: `${stepReached}/7`,
+        stepReached: '7/7',
         device_os: meta.device_os,
         deviceOS: meta.device_os,
         browser_env: `${meta.browser_env} | SurveyA_Elder_7Q`
@@ -287,7 +299,6 @@
         localStorage.setItem('thq_elder_latest', JSON.stringify(payload));
       } catch (e) {}
 
-      // Upsert on EVERY tap (Q1-Q7 + final note) into 1 clean row per Session_ID
       [PRIMARY_WEBHOOK_URL, DEDICATED_QB_WEBHOOK_URL].forEach(url => {
         if (!url) return;
         fetch(url, {
@@ -298,6 +309,7 @@
           body: JSON.stringify(payload)
         }).catch(() => {});
       });
+      return true;
     }
 
     function toggleExtraLargeFont() {
@@ -339,8 +351,11 @@
 
         stage.innerHTML = `
           <div class="space-y-1.5">
+            <div class="inline-block text-sm font-bold px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-300">
+              * จำเป็นต้องตอบ (ข้อที่ ${q.num} จาก 7)
+            </div>
             <h1 class="${qTitleSize} font-extrabold text-stone-900 leading-snug">
-              ${q.question}
+              ${q.question} <span class="text-rose-600">*</span>
             </h1>
             <p class="text-base sm:text-lg text-emerald-800 font-medium">
               ${q.helper}
@@ -370,7 +385,16 @@
           btn.addEventListener('click', () => {
             answers[q.field] = btn.getAttribute('data-label');
             answers[q.field + '_code'] = btn.getAttribute('data-code');
-            sendProgressToSheets(q.num);
+            const missingIdx = getFirstMissingQuestionIndex();
+            if (currentIdx === QUESTIONS.length - 1 && missingIdx !== -1) {
+              currentIdx = missingIdx;
+              renderStage();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              return;
+            }
+            if (missingIdx === -1) {
+              sendProgressToSheets(7);
+            }
             setTimeout(() => {
               currentIdx++;
               renderStage();
@@ -379,6 +403,12 @@
           });
         });
       } else if (currentIdx === QUESTIONS.length) {
+        const missingIdx = getFirstMissingQuestionIndex();
+        if (missingIdx !== -1) {
+          currentIdx = missingIdx;
+          renderStage();
+          return;
+        }
         // Optional Quick Feedback & Share Page -> Leads to Final "ขอบคุณสำหรับข้อมูล" Page
         topLabel.textContent = 'ขอบคุณสำหรับข้อมูลค่ะ!';
         progText.textContent = 'เสร็จสมบูรณ์ 7 / 7 ข้อ';
